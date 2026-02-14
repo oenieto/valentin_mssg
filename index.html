@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti ❤️</title>
+    <style>
+        /* --- Estilos Generales y Fondo --- */
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%);
+            font-family: 'Courier New', Courier, monospace;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Efecto de partículas brillantes */
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+            opacity: 0;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* --- Contenedor Principal --- */
+        #main-container {
+            position: relative;
+            width: 90%;
+            max-width: 450px;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* --- Etapa 1: La Disculpa --- */
+        #stage-apology {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: fadeInScale 1s ease-out;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        .emoji-icon {
+            font-size: 100px;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+            display: block;
+            font-weight: bold;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        #stage-apology p {
+            color: #d32f2f;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        /* Botón para avanzar */
+        .next-button {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #8B4513;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            margin-top: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .next-button:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* Botones de Sí/No */
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 20px;
+            position: relative;
+            height: 60px;
+        }
+
+        .yes-button {
+            background: linear-gradient(135deg, #27c93f 0%, #1ea832 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .yes-button:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .no-button {
+            background: linear-gradient(135deg, #ff5f56 0%, #d32f2f 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            position: absolute;
+        }
+
+        .no-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .next-button:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        /* --- Etapa 2: Pregunta de San Valentín con Árbol --- */
+        #stage-valentine {
+            display: none;
+            width: 100%;
+            animation: fadeInScale 1s ease-out;
+        }
+
+        .whatsapp-card {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            position: relative;
+            overflow: visible;
+        }
+
+        .whatsapp-header {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 10px 10px 0 0;
+            margin: -20px -20px 15px -20px;
+            text-align: center;
+            color: #8B4513;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .message-bubble {
+            background: #FFF8DC;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .message-bubble::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 10px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid #FFF8DC;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+        }
+
+        .message-text {
+            color: #8B4513;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .question {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #8B0000;
+            text-align: center;
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Árbol de corazones animado */
+        .tree-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin: 20px 0;
+        }
+
+        .tree-trunk {
+            width: 30px;
+            height: 80px;
+            background: #654321;
+            border-radius: 5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tree-crown {
+            position: absolute;
+            bottom: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 150px;
+        }
+
+        .heart-leaf {
+            position: absolute;
+            font-size: 30px;
+            animation: sway 3s ease-in-out infinite;
+            transform-origin: center;
+            color: #8B0000;
+            font-weight: bold;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .falling-heart {
+            position: absolute;
+            font-size: 25px;
+            animation: fall 4s linear infinite;
+            opacity: 0;
+            color: #8B0000;
+            font-weight: bold;
+        }
+
+        @keyframes fall {
+            0% { 
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% { 
+                opacity: 0;
+                transform: translateY(250px) rotate(360deg);
+            }
+        }
+
+        /* --- Etapa 3: Mensaje de Código --- */
+        #stage-proposal {
+            display: none;
+            width: 100%;
+            animation: fadeInScale 1s ease-out;
+        }
+
+        .code-window {
+            background-color: #1a1a1a;
+            border-radius: 15px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.5);
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .window-header {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            padding: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .window-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn { 
+            width: 12px; 
+            height: 12px; 
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .close { background-color: #ff5f56; }
+        .minimize { background-color: #ffbd2e; }
+        .maximize { background-color: #27c93f; }
+
+        .file-name {
+            margin-left: 20px;
+            color: #8B4513;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .code-content {
+            padding: 25px;
+            color: #c9d1d9;
+            font-size: 1rem;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .selector { color: #FFD700; }
+        .property { color: #FFA500; }
+        .value { color: #FFEC8B; }
+        .string { color: #FFB347; }
+        .comment { color: #8b949e; font-style: italic; }
+        .highlight { color: #FFD700; font-weight: bold; }
+        .final-invite { 
+            color: #FFD700; 
+            font-weight: bold; 
+            font-size: 1.2rem; 
+            border-top: 2px solid #FFD700; 
+            padding-top: 15px; 
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .line {
+            display: flex;
+            margin-bottom: 6px;
+        }
+        
+        .line-num {
+            color: #484f58;
+            min-width: 35px;
+            text-align: right;
+            margin-right: 20px;
+            user-select: none;
+        }
+
+        /* Corazones flotantes de fondo */
+        .bg-hearts {
+            position: absolute;
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            bottom: -30px;
+            font-size: 25px;
+            animation: floatUp 12s linear infinite;
+        }
+        
+        @keyframes floatUp {
+            0% { 
+                transform: translateY(0) rotate(0deg); 
+                opacity: 0; 
+            }
+            20% { 
+                opacity: 0.9; 
+            }
+            100% { 
+                transform: translateY(-110vh) rotate(360deg); 
+                opacity: 0; 
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="sparkles" id="sparkles"></div>
+    <div class="bg-hearts" id="bg-hearts"></div>
+
+    <div id="main-container">
+        
+        <!-- ETAPA 1: Disculpa -->
+        <div id="stage-apology">
+            <span class="emoji-icon">😔</span>
+            <p>Perdóname por ser una mala persona... 🥺💔</p>
+            <button class="next-button" onclick="goToStage2()">Continuar...</button>
+        </div>
+
+        <!-- ETAPA 2: Pregunta de San Valentín con Árbol -->
+        <div id="stage-valentine">
+            <div class="whatsapp-card">
+                <div class="whatsapp-header">
+                    💌 Mensaje Especial 💌
+                </div>
+                <div class="message-bubble">
+                    <p class="message-text">
+                        Sé que cometí errores...<br>
+                        Pero mi corazón late solo por ti. 💕
+                    </p>
+                </div>
+                
+                <div class="tree-container">
+                    <div class="tree-crown" id="tree-crown"></div>
+                    <div class="tree-trunk"></div>
+                </div>
+
+                <p class="question">
+                    ¿Quieres ser mi San Valentín? 💖
+                </p>
+                
+                <div class="button-container">
+                    <button class="yes-button" onclick="goToStage3()">Sí 💕</button>
+                    <button class="no-button" id="no-button" onmouseover="moveNoButton()" onclick="moveNoButton()">No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ETAPA 3: Mensaje de Código -->
+        <div id="stage-proposal">
+            <div class="code-window">
+                <div class="window-header">
+                    <div class="window-buttons">
+                        <div class="btn close"></div>
+                        <div class="btn minimize"></div>
+                        <div class="btn maximize"></div>
+                    </div>
+                    <span class="file-name">Para_Ti_Mi_Amor.css</span>
+                </div>
+                <div class="code-content" id="code-lines-container"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Configuración Inicial ---
+        const startDate = new Date(2023, 11, 28, 18, 30);
+
+        // --- Funciones de Utilidad ---
+        function getTimeElapsed() {
+            const now = new Date();
+            let diff = now - startDate;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            diff -= days * (1000 * 60 * 60 * 24);
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            diff -= hours * (1000 * 60 * 60);
+            const minutes = Math.floor(diff / (1000 * 60));
+            diff -= minutes * (1000 * 60);
+            const seconds = Math.floor(diff / 1000);
+
+            return `${days} días, ${hours}h ${minutes}m ${seconds}s`;
+        }
+
+        // Crear partículas brillantes
+        function createSparkles() {
+            const container = document.getElementById('sparkles');
+            for (let i = 0; i < 50; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.classList.add('sparkle');
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(sparkle);
+            }
+        }
+
+        // Crear corazones flotantes de fondo
+        function createFloatingHearts() {
+            const container = document.getElementById('bg-hearts');
+            const colors = ['#FFD700', '#FFA500', '#FF8C00', '#FFEC8B', '#FFB347'];
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '❤';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 8 + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                container.appendChild(heart);
+            }
+        }
+
+        // Crear árbol de corazones
+        function createHeartTree() {
+            const crown = document.getElementById('tree-crown');
+            const heartPositions = [
+                {left: '50%', top: '0%', delay: 0},
+                {left: '30%', top: '20%', delay: 0.5},
+                {left: '70%', top: '20%', delay: 1},
+                {left: '20%', top: '45%', delay: 1.5},
+                {left: '50%', top: '40%', delay: 2},
+                {left: '80%', top: '45%', delay: 2.5},
+                {left: '10%', top: '70%', delay: 3},
+                {left: '40%', top: '75%', delay: 3.5},
+                {left: '60%', top: '75%', delay: 4},
+                {left: '90%', top: '70%', delay: 4.5}
+            ];
+
+            heartPositions.forEach(pos => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-leaf');
+                heart.innerHTML = '❤';
+                heart.style.left = pos.left;
+                heart.style.top = pos.top;
+                heart.style.animationDelay = pos.delay + 's';
+                crown.appendChild(heart);
+            });
+
+            // Crear corazones cayendo
+            setInterval(() => {
+                const fallingHeart = document.createElement('div');
+                fallingHeart.classList.add('falling-heart');
+                fallingHeart.innerHTML = '❤';
+                fallingHeart.style.left = (Math.random() * 80 + 10) + '%';
+                fallingHeart.style.animationDelay = '0s';
+                crown.appendChild(fallingHeart);
+
+                setTimeout(() => fallingHeart.remove(), 4000);
+            }, 800);
+        }
+
+        // Funciones para cambiar de etapa
+        function goToStage2() {
+            document.getElementById('stage-apology').classList.add('hidden');
+            document.getElementById('stage-valentine').style.display = 'block';
+            createHeartTree();
+            positionNoButton(); // Posicionar el botón No inicialmente
+        }
+
+        // Función para mover el botón "No" aleatoriamente
+        function moveNoButton() {
+            const noButton = document.getElementById('no-button');
+            const container = noButton.parentElement;
+            
+            // Obtener dimensiones del contenedor
+            const containerRect = container.getBoundingClientRect();
+            const buttonRect = noButton.getBoundingClientRect();
+            
+            // Calcular posiciones aleatorias dentro de la pantalla visible
+            const maxX = window.innerWidth - buttonRect.width - 20;
+            const maxY = window.innerHeight - buttonRect.height - 20;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            // Aplicar posición absoluta respecto a la ventana
+            noButton.style.position = 'fixed';
+            noButton.style.left = randomX + 'px';
+            noButton.style.top = randomY + 'px';
+        }
+
+        // Posicionar el botón No inicialmente
+        function positionNoButton() {
+            const noButton = document.getElementById('no-button');
+            noButton.style.position = 'relative';
+            noButton.style.left = '0';
+            noButton.style.top = '0';
+        }
+
+        function goToStage3() {
+            document.getElementById('stage-valentine').classList.add('hidden');
+            document.getElementById('stage-proposal').style.display = 'block';
+            startCodeSequence();
+        }
+
+        // --- Código animado ---
+        const codeData = [
+            { text: '<span class="selector">.San_Valentin</span> {' },
+            { text: '  <span class="comment">/* Para el amor de mi vida: */</span>' },
+            { text: '  <span class="property">estado:</span> <span class="string">"Arrepentido pero muy enamorado"</span>;' },
+            { text: '  ' },
+            { text: '  <span class="comment">/* Si pudiera elegir un lugar seguro, */</span>' },
+            { text: '  <span class="property">lugar_seguro:</span> <span class="string">"Sería a tu lado"</span>;' },
+            { text: '  ' },
+            { text: '  <span class="comment">/* Cuanto más tiempo estoy contigo, más te amo. */</span>' },
+            { text: '  <span class="property">tiempo_juntos:</span> <span class="value" id="timer-display">Calculando...</span>;' },
+            { text: '}' },
+            { text: ' ' },
+            { text: '<span class="highlight">Mi amor por ti comenzó hace...</span>' },
+            { text: '<span class="string" id="main-timer" style="font-size: 1.3rem;">000 días...</span>' }, 
+            { text: ' ' },
+            { text: '<span class="final-invite">✨ ¿Quieres ser mi San Valentín? ✨<br><br>P.D. El domingo 15 tenemos una cita.<br>Ya está todo organizado. Te amo. 💕</span>' }
+        ];
+
+        function startCodeSequence() {
+            const codeContainer = document.getElementById('code-lines-container');
+            
+            codeData.forEach((data, index) => {
+                const lineDiv = document.createElement('div');
+                lineDiv.classList.add('line');
+                lineDiv.innerHTML = `<span class="line-num">${index + 1}</span> <span>${data.text}</span>`;
+                codeContainer.appendChild(lineDiv);
+            });
+
+            // Iniciar el contador en tiempo real
+            setInterval(() => {
+                const timeStr = getTimeElapsed();
+                if(document.getElementById('timer-display')) {
+                    document.getElementById('timer-display').innerText = `"${timeStr}"`;
+                }
+                if(document.getElementById('main-timer')) {
+                    document.getElementById('main-timer').innerText = timeStr;
+                }
+            }, 1000);
+        }
+
+        // Iniciar cuando el documento esté listo
+        function initSequence() {
+            createSparkles();
+            createFloatingHearts();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initSequence);
+        } else {
+            initSequence();
+        }
+    </script>
+</body>
+</html>
